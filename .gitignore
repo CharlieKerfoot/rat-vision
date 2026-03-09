@@ -1,0 +1,13 @@
+data/
+models/
+detections/
+*.onnx
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+dist/
+build/
+.DS_Store
+*.pt
+*.pth

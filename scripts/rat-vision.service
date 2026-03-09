@@ -1,0 +1,18 @@
+[Unit]
+Description=Rat Vision Detection Service
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/rat-vision
+ExecStart=/home/pi/.rat-vision-venv/bin/rat-infer \
+    --model models/rat_detector_int8.onnx \
+    --no-display \
+    --save-detections \
+    --threshold 0.7
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
